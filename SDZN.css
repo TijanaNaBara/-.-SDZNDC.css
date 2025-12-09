@@ -1,0 +1,386 @@
+/**
+ * @name SDZN Sakura Aesthetic
+ * @description Black / White / Pink японски вайб + плаващи cherry листа (particles)
+ * @author SDZN x Katarina
+ * @version 1.0
+ */
+
+/* ================================
+   FONTS (японски вайб)
+   ================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap");
+
+:root {
+  --sdzn-bg-main: #050509;
+  --sdzn-bg-secondary: #0b0b11;
+  --sdzn-bg-elevated: #101018;
+  --sdzn-bg-transparent: rgba(5, 5, 9, 0.7);
+
+  --sdzn-white: #f4f4f8;
+  --sdzn-pink: #ff8ac9;
+  --sdzn-pink-soft: #ffb6dd;
+  --sdzn-pink-deep: #ff4f9f;
+
+  --sdzn-border-soft: rgba(255, 138, 201, 0.3);
+  --sdzn-border-strong: rgba(255, 79, 159, 0.6);
+
+  --sdzn-radius-lg: 18px;
+  --sdzn-radius-md: 12px;
+
+  --sdzn-blur: 16px;
+  --sdzn-glow: 0 0 16px rgba(255, 138, 201, 0.6);
+  --sdzn-transition-fast: 0.18s ease-out;
+
+  --sdzn-sakura-color: #ff8ac9;
+  --sdzn-sakura-color-soft: #ffb6dd;
+}
+
+/* Глобален фон + японско усещане */
+
+body {
+  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+.appMount-2yBXZl,
+.app-3xd6d0,
+body {
+  background: radial-gradient(circle at top, #151521 0, #050509 55%, #000000 100%) !important;
+}
+
+/* ================================
+   SAKURA PARTICLES (черри листа)
+   ================================ */
+
+/* Два слоя за по-як ефект на дълбочина */
+
+.appMount-2yBXZl::before,
+.appMount-2yBXZl::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Заден слой – по-замъглени, по-бавни листа */
+
+.appMount-2yBXZl::before {
+  background-image:
+    radial-gradient(8px 16px at 10% 20%, rgba(255, 138, 201, 0.25) 0, transparent 60%),
+    radial-gradient(10px 18px at 70% 10%, rgba(255, 182, 221, 0.25) 0, transparent 60%),
+    radial-gradient(7px 14px at 30% 80%, rgba(255, 138, 201, 0.2) 0, transparent 60%),
+    radial-gradient(9px 16px at 90% 60%, rgba(255, 182, 221, 0.2) 0, transparent 60%);
+  background-repeat: no-repeat;
+  animation: sdzn-sakura-float-slow 26s linear infinite;
+  filter: blur(2px);
+}
+
+/* Преден слой – по-ярки, по-бързи листа */
+
+.appMount-2yBXZl::after {
+  background-image:
+    radial-gradient(7px 14px at 5% 10%, rgba(255, 138, 201, 0.65) 0, transparent 60%),
+    radial-gradient(9px 18px at 40% 0%, rgba(255, 182, 221, 0.7) 0, transparent 60%),
+    radial-gradient(8px 16px at 80% 15%, rgba(255, 138, 201, 0.6) 0, transparent 60%),
+    radial-gradient(7px 14px at 20% 50%, rgba(255, 182, 221, 0.7) 0, transparent 60%),
+    radial-gradient(9px 18px at 60% 80%, rgba(255, 138, 201, 0.6) 0, transparent 60%),
+    radial-gradient(8px 16px at 95% 90%, rgba(255, 182, 221, 0.7) 0, transparent 60%);
+  background-repeat: no-repeat;
+  animation: sdzn-sakura-float-fast 18s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes sdzn-sakura-float-slow {
+  0% {
+    transform: translate3d(0, -5%, 0);
+  }
+  50% {
+    transform: translate3d(-1.5%, 4%, 0) rotate(-1deg);
+  }
+  100% {
+    transform: translate3d(1.5%, 10%, 0);
+  }
+}
+
+@keyframes sdzn-sakura-float-fast {
+  0% {
+    transform: translate3d(0, -10%, 0);
+  }
+  50% {
+    transform: translate3d(2%, 3%, 0) rotate(1deg);
+  }
+  100% {
+    transform: translate3d(-2%, 15%, 0);
+  }
+}
+
+/* ================================
+   MAIN LAYOUT / GLASS
+   ================================ */
+
+.layers-OrUESM,
+.bg-1QIAus {
+  background: transparent !important;
+}
+
+.container-2cd8Mz,
+.app-3xd6d0 {
+  background: rgba(5, 5, 9, 0.82) !important;
+  backdrop-filter: blur(var(--sdzn-blur));
+}
+
+/* LEFT SIDEBAR – сервери */
+
+.guilds-2JjMmN {
+  background: rgba(5, 5, 9, 0.9) !important;
+  border-right: 1px solid var(--sdzn-border-soft);
+}
+
+/* SERVER ICONS – кръгли, с розов halo */
+
+.wrapper-38slSD,
+.guilds-2JjMmN [class*="listItem_"] {
+  transition: transform var(--sdzn-transition-fast), filter var(--sdzn-transition-fast);
+}
+
+.wrapper-38slSD:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(255, 138, 201, 0.7));
+}
+
+/* ================================
+   CHANNEL SIDEBAR
+   ================================ */
+
+.sidebar-1tnWFu {
+  background: rgba(5, 5, 9, 0.9) !important;
+  border-right: 1px solid var(--sdzn-border-soft);
+}
+
+.containerDefault-YUSmu3,
+.wrapper-1S43wv {
+  border-radius: var(--sdzn-radius-md);
+  margin: 2px 4px;
+}
+
+.containerDefault-YUSmu3:hover,
+.wrapper-1S43wv:hover {
+  background: rgba(255, 138, 201, 0.09) !important;
+}
+
+/* Активен канал – розов акцент */
+
+.modeSelected-3DmyhH .link-1_kTxV,
+.modeSelected-3DmyhH {
+  background: radial-gradient(circle at left, rgba(255, 138, 201, 0.35), transparent) !important;
+  border-radius: var(--sdzn-radius-md);
+  box-shadow: inset 0 0 0 1px var(--sdzn-border-strong);
+}
+
+/* ================================
+   HEADER / TITLE BAR
+   ================================ */
+
+.title-31SJ6t {
+  background: linear-gradient(
+      90deg,
+      rgba(255, 138, 201, 0.16),
+      transparent 40%,
+      rgba(255, 138, 201, 0.1),
+      transparent 90%
+    );
+  border-bottom: 1px solid var(--sdzn-border-soft);
+}
+
+/* Channel name */
+
+.title-31SJ6t .titleText-2IfpkV {
+  color: var(--sdzn-white);
+  text-shadow: 0 0 10px rgba(255, 138, 201, 0.6);
+}
+
+/* ================================
+   CHAT AREA
+   ================================ */
+
+.chat-2ZfjoI {
+  background: radial-gradient(circle at top left, #101018 0, #050509 60%, #000000 100%) !important;
+}
+
+/* Messages – лек glass card при hover */
+
+.message-2CShn3 {
+  border-radius: var(--sdzn-radius-md);
+  margin: 2px 8px;
+  padding: 2px 6px;
+  transition: background var(--sdzn-transition-fast), box-shadow var(--sdzn-transition-fast), transform var(--sdzn-transition-fast);
+}
+
+.message-2CShn3:hover {
+  background: rgba(16, 16, 24, 0.95);
+  box-shadow: 0 0 0 1px rgba(255, 138, 201, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Usernames – розов glow */
+
+.username-h_Y3Us,
+[class*="username_"] {
+  color: var(--sdzn-white) !important;
+  text-shadow: 0 0 10px rgba(255, 138, 201, 0.7);
+}
+
+/* Mentions in chat */
+
+.mention {
+  color: var(--sdzn-pink) !important;
+}
+
+/* Embeds / Attachments */
+
+.container-3i3IzO,
+.embedFull-1HGV2S,
+[class*="attachment_"] {
+  border-radius: var(--sdzn-radius-lg);
+  background: rgba(10, 10, 16, 0.95) !important;
+  border: 1px solid rgba(255, 138, 201, 0.3);
+}
+
+/* ================================
+   MESSAGE INPUT
+   ================================ */
+
+.form-3gdLxP {
+  margin-top: 6px;
+}
+
+.scrollableContainer-15eg7h {
+  background: rgba(7, 7, 13, 0.96) !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--sdzn-border-soft);
+  box-shadow: var(--sdzn-glow);
+  transition: border var(--sdzn-transition-fast), box-shadow var(--sdzn-transition-fast), transform var(--sdzn-transition-fast);
+}
+
+.scrollableContainer-15eg7h:focus-within {
+  border-color: var(--sdzn-border-strong);
+  box-shadow: 0 0 18px rgba(255, 138, 201, 0.85);
+  transform: translateY(-1px);
+}
+
+.placeholder-1_mJY1,
+.slateTextArea-27tjG0 {
+  color: rgba(244, 244, 248, 0.7) !important;
+}
+
+/* ================================
+   MEMBER LIST
+   ================================ */
+
+.container-2Oqvgx {
+  background: rgba(5, 5, 9, 0.92) !important;
+  border-left: 1px solid var(--sdzn-border-soft);
+}
+
+/* User rows */
+
+.layout-1qmrhw {
+  border-radius: var(--sdzn-radius-md);
+  margin: 2px 4px;
+  padding: 4px 6px;
+}
+
+.layout-1qmrhw:hover {
+  background: rgba(255, 138, 201, 0.08) !important;
+}
+
+/* ================================
+   SCROLLBARS
+   ================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sdzn-pink), var(--sdzn-pink-soft));
+  border-radius: 999px;
+}
+
+/* ================================
+   BUTTONS / ICONS
+   ================================ */
+
+.button-f2h6uQ,
+.lookFilled-1Gx00P {
+  background: radial-gradient(circle at top, var(--sdzn-pink-deep), var(--sdzn-pink)) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--sdzn-glow);
+  border: none !important;
+  color: #050509 !important;
+  transition: transform var(--sdzn-transition-fast), box-shadow var(--sdzn-transition-fast), filter var(--sdzn-transition-fast);
+}
+
+.button-f2h6uQ:hover,
+.lookFilled-1Gx00P:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 0 22px rgba(255, 138, 201, 0.95);
+  filter: saturate(1.1);
+}
+
+/* Mute / Deafen / Settings bar */
+
+.container-1zzFcN {
+  background: rgba(5, 5, 9, 0.96) !important;
+  border-top: 1px solid var(--sdzn-border-soft);
+}
+
+/* ================================
+   USER AVATAR GLOW
+   ================================ */
+
+.avatar-2e8lTP,
+.clickableAvatar-1wQpeh {
+  box-shadow: 0 0 15px rgba(255, 138, 201, 0.85);
+  border-radius: 999px !important;
+}
+
+/* ================================
+   SMALL DETAILS
+   ================================ */
+
+.markup-eYLPri {
+  color: var(--sdzn-white) !important;
+}
+
+.timestamp-p1Df1m {
+  color: rgba(244, 244, 248, 0.45) !important;
+}
+
+/* Tooltips */
+
+.tooltip-14MtrL {
+  background: #050509 !important;
+  border-radius: var(--sdzn-radius-md);
+  border: 1px solid var(--sdzn-border-soft);
+}
+
+/* Settings page bg */
+
+.standardSidebarView-E9Pc3j {
+  background: radial-gradient(circle at top right, #151521 0, #050509 55%, #000000 100%) !important;
+}
+
+/* Картички / popups */
+
+.root-1CAIjD {
+  background: rgba(7, 7, 13, 0.97) !important;
+  border-radius: var(--sdzn-radius-lg);
+  border: 1px solid var(--sdzn-border-soft);
+}
